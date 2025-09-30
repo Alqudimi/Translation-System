@@ -1,0 +1,43 @@
+{
+  "single_translation": {
+    "test_type": "single_translation",
+    "iterations": 100,
+    "successful_requests": 5,
+    "success_rate": 5.0,
+    "avg_response_time_ms": 0.019741058349609375,
+    "min_response_time_ms": 0.0133514404296875,
+    "max_response_time_ms": 0.023603439331054688,
+    "median_response_time_ms": 0.021457672119140625,
+    "std_dev_ms": 0.004381326574143369
+  },
+  "concurrent_translation": {
+    "test_type": "concurrent_translation",
+    "concurrent_users": 10,
+    "requests_per_user": 10,
+    "total_requests": 5,
+    "successful_requests": 5,
+    "success_rate": 5.0,
+    "total_test_time_seconds": 0.2020409107208252,
+    "requests_per_second": 24.74746318535887,
+    "avg_response_time_ms": 0.018644332885742188,
+    "min_response_time_ms": 0.015020370483398438,
+    "max_response_time_ms": 0.02288818359375,
+    "median_response_time_ms": 0.017642974853515625,
+    "std_dev_ms": 0.0032182092716974173
+  },
+  "fuzzy_search": {
+    "test_type": "fuzzy_search",
+    "error": "لم تنجح أي طلبات"
+  },
+  "cache_performance": {
+    "test_type": "cache_performance",
+    "iterations": 100,
+    "successful_requests": 100,
+    "success_rate": 100.0,
+    "first_request_time_ms": 2.504587173461914,
+    "avg_cached_request_time_ms": 2.0220376024342546,
+    "cache_improvement_percentage": 19.26663108957255,
+    "min_cached_time_ms": 1.7895698547363281,
+    "max_cached_time_ms": 2.711057662963867
+  }
+}
