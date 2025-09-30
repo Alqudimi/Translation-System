@@ -1,141 +1,137 @@
-# نظام الترجمة الإنجليزية-العربية عالي الأداء
+High-Performance English-Arabic Translation System
 
-## نظرة عامة
+Overview
 
-نظام الترجمة الإنجليزية-العربية عالي الأداء هو حل متطور ومحسن للترجمة السريعة والدقيقة بين اللغتين الإنجليزية والعربية. تم تصميم النظام باستخدام أحدث التقنيات والخوارزميات لضمان أداء استثنائي وسرعة في الاستجابة، مما يجعله مناسباً للتطبيقات التي تتطلب ترجمة فورية وموثوقة.
+The High-Performance English-Arabic Translation System is a sophisticated and optimized solution for fast and accurate translation between English and Arabic languages. The system is designed using the latest technologies and algorithms to ensure exceptional performance and response speed, making it suitable for applications requiring instant and reliable translation.
 
-## الميزات الرئيسية
+Key Features
 
-### 🚀 أداء عالي السرعة
-- متوسط زمن الاستجابة أقل من 5 مللي ثانية للترجمة الدقيقة
-- دعم المعالجة المتزامنة لآلاف الطلبات في الثانية
-- تحسين التخزين المؤقت يحقق تحسناً بنسبة 19% في الأداء
+🚀 High-Speed Performance
 
-### 🎯 دقة عالية في الترجمة
-- ترجمة دقيقة باستخدام قاموس شامل ومحدث
-- البحث التقريبي للكلمات المشابهة عند عدم وجود ترجمة دقيقة
-- دعم الترجمة الجزئية للنصوص المختلطة
-- اقتراحات ذكية للكلمات البديلة
+· Average response time less than 5 milliseconds for accurate translation
+· Support for concurrent processing of thousands of requests per second
+· Cache optimization achieves 19% performance improvement
 
-### 💾 نظام تخزين محسن
-- قاعدة بيانات SQLite محسنة مع فهرسة متقدمة
-- نظام تخزين مؤقت متعدد المستويات (Redis-like)
-- ضغط البيانات وتحسين استخدام الذاكرة
-- دعم استيراد البيانات الضخمة بكفاءة
+🎯 High Translation Accuracy
 
-### 🔍 خوارزميات بحث متقدمة
-- البحث الدقيق بالكلمة الكاملة
-- البحث التقريبي باستخدام خوارزمية Levenshtein Distance
-- البحث بالبادئة للإكمال التلقائي
-- البحث العكسي من العربية إلى الإنجليزية
+· Accurate translation using comprehensive and updated dictionary
+· Fuzzy search for similar words when exact translation is not available
+· Support for partial translation of mixed texts
+· Intelligent alternative word suggestions
 
-### 📊 مراقبة وإحصائيات شاملة
-- إحصائيات الأداء في الوقت الفعلي
-- تتبع معدلات النجاح والفشل
-- مراقبة استخدام التخزين المؤقت
-- تسجيل عمليات البحث لتحليل الاستخدام
+💾 Optimized Storage System
 
-## البنية التقنية
+· Enhanced SQLite database with advanced indexing
+· Multi-level caching system (Redis-like)
+· Data compression and memory usage optimization
+· Efficient support for bulk data import
 
-### المعمارية العامة
-النظام مبني على معمارية متعددة الطبقات تضمن الفصل بين المسؤوليات وسهولة الصيانة:
+🔍 Advanced Search Algorithms
 
-```
-┌─┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7
-┄1�7           API Layer                 ┄1�7
-┄1�7        (Flask Routes)               ┄1�7
-├─┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7
-┄1�7        Business Logic               ┄1�7
-┄1�7     (Translation Engine)            ┄1�7
-├─┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7
-┄1�7         Service Layer               ┄1�7
-┄1�7  (Dictionary & Cache Services)      ┄1�7
-├─┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7
-┄1�7         Data Layer                  ┄1�7
-┄1�7    (SQLite + In-Memory Cache)       ┄1�7
-└─┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7┄1�7
-```
+· Exact word matching
+· Fuzzy search using Levenshtein Distance algorithm
+· Prefix search for auto-completion
+· Reverse search from Arabic to English
 
-### التقنيات المستخدمة
+📊 Comprehensive Monitoring and Statistics
 
-#### الواجهة الخلفية (Backend)
-- **Flask**: إطار عمل Python خفيف وسريع لبناء API
-- **SQLAlchemy**: ORM متقدم للتعامل مع قاعدة البيانات
-- **SQLite**: قاعدة بيانات مدمجة محسنة للأداء
-- **Flask-CORS**: دعم طلبات CORS للتكامل مع الواجهات الأمامية
+· Real-time performance statistics
+· Success and failure rate tracking
+· Cache usage monitoring
+· Search operation logging for usage analysis
 
-#### خوارزميات البحث والترجمة
-- **Exact Matching**: البحث الدقيق باستخدام فهارس قاعدة البيانات
-- **Fuzzy Search**: البحث التقريبي باستخدام Levenshtein Distance
-- **Prefix Search**: البحث بالبادئة للإكمال التلقائي
-- **Caching Algorithms**: خوارزميات التخزين المؤقت LRU و TTL
+Technical Architecture
 
-#### تحسين الأداء
-- **Database Indexing**: فهرسة متقدمة لتسريع الاستعلامات
-- **Multi-level Caching**: تخزين مؤقت متعدد المستويات
-- **Connection Pooling**: تجميع الاتصالات لتحسين الأداء
-- **Batch Processing**: معالجة مجمعة للعمليات الضخمة
+Technologies Used
 
-## متطلبات النظام
+Backend
 
-### الحد الأدنى
-- **نظام التشغيل**: Linux/Windows/macOS
-- **Python**: 3.8 أو أحدث
-- **الذاكرة**: 512 MB RAM
-- **التخزين**: 100 MB مساحة فارغة
-- **المعالج**: معالج واحد 1 GHz
+· Flask: Lightweight and fast Python framework for building API
+· SQLAlchemy: Advanced ORM for database interaction
+· SQLite: Embedded database optimized for performance
+· Flask-CORS: CORS request support for frontend integration
 
-### الموصى به للإنتاج
-- **نظام التشغيل**: Ubuntu 20.04 LTS أو أحدث
-- **Python**: 3.11 أو أحدث
-- **الذاكرة**: 2 GB RAM أو أكثر
-- **التخزين**: 1 GB مساحة فارغة (SSD مفضل)
-- **المعالج**: معالج متعدد النوى 2.4 GHz أو أسرع
-- **الشبكة**: اتصال إنترنت مستقر للتحديثات
+Search and Translation Algorithms
 
-## التثبيت والإعداد
+· Exact Matching: Precise search using database indexes
+· Fuzzy Search: Approximate search using Levenshtein Distance
+· Prefix Search: Prefix-based search for auto-completion
+· Caching Algorithms: LRU and TTL caching algorithms
 
-### 1. استنساخ المشروع
+Performance Optimization
+
+· Database Indexing: Advanced indexing to accelerate queries
+· Multi-level Caching: Multi-level caching system
+· Connection Pooling: Connection pooling for performance improvement
+· Batch Processing: Batch processing for massive operations
+
+System Requirements
+
+Minimum
+
+· Operating System: Linux/Windows/macOS
+· Python: 3.8 or newer
+· Memory: 512 MB RAM
+· Storage: 100 MB free space
+· Processor: Single core 1 GHz
+
+Recommended for Production
+
+· Operating System: Ubuntu 20.04 LTS or newer
+· Python: 3.11 or newer
+· Memory: 2 GB RAM or more
+· Storage: 1 GB free space (SSD preferred)
+· Processor: Multi-core 2.4 GHz or faster
+· Network: Stable internet connection for updates
+
+Installation and Setup
+
+1. Clone the Project
+
 ```bash
 git clone https://github.com/Alqudimi/Translation-System.git
 cd translation-system
 ```
 
-### 2. إنشاء البيئة الافتراضية
+2. Create Virtual Environment
+
 ```bash
 python3 -m venv venv
-source venv/bin/activate  # على Linux/macOS
-# أو
-venv\\Scripts\\activate  # على Windows
+source venv/bin/activate  # On Linux/macOS
+# Or
+venv\Scripts\activate  # On Windows
 ```
 
-### 3. تثبيت المتطلبات
+3. Install Requirements
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. إعداد قاعدة البيانات
+4. Setup Database
+
 ```bash
-# إنشاء قاعدة البيانات والجداول
+# Create database and tables
 python -c "
 from src.main import app
 from src.models.dictionary import db
 with app.app_context():
     db.create_all()
-    print('تم إنشاء قاعدة البيانات بنجاح')
+    print('Database created successfully')
 "
 ```
 
-### 5. استيراد البيانات (اختياري)
+5. Import Data (Optional)
+
 ```bash
-# استيراد بيانات عينة للاختبار
+# Import sample data for testing
 python -c "
 from src.utils.data_importer import DataImporter
 DataImporter.create_sample_data('sample_data.json', 1000)
-print('تم إنشاء بيانات عينة')
+print('Sample data created')
 "
 
-# استيراد البيانات إلى قاعدة البيانات
+# Import data into database
 python -c "
 import sys
 sys.path.insert(0, '.')
@@ -143,46 +139,51 @@ from src.utils.data_importer import DataImporter
 from src.main import app
 with app.app_context():
     imported = DataImporter.import_from_json('sample_data.json')
-    print(f'تم استيراد {imported} إدخال')
+    print(f'Imported {imported} entries')
 "
 ```
 
-### 6. تشغيل الخادم
+6. Run Server
+
 ```bash
 python src/main.py
 ```
 
-الخادم سيعمل على `http://localhost:5000`
+The server will run on http://localhost:5000
 
-## الاستخدام
+Usage
 
-### الاستخدام الأساسي
+Basic Usage
 
-#### ترجمة نص بسيط
+Translate Simple Text
+
 ```bash
-curl -X POST http://localhost:5000/api/translate \\
-  -H "Content-Type: application/json" \\
+curl -X POST http://localhost:5000/api/translate \
+  -H "Content-Type: application/json" \
   -d '{"text": "hello world"}'
 ```
 
-#### البحث عن كلمة في القاموس
+Search Word in Dictionary
+
 ```bash
 curl -X GET http://localhost:5000/api/dictionary/hello
 ```
 
-#### البحث التقريبي
+Fuzzy Search
+
 ```bash
-curl -X POST http://localhost:5000/api/search/fuzzy \\
-  -H "Content-Type: application/json" \\
+curl -X POST http://localhost:5000/api/search/fuzzy \
+  -H "Content-Type: application/json" \
   -d '{"word": "helo", "threshold": 0.6}'
 ```
 
-### الاستخدام المتقدم
+Advanced Usage
 
-#### إضافة كلمة جديدة
+Add New Word
+
 ```bash
-curl -X POST http://localhost:5000/api/dictionary \\
-  -H "Content-Type: application/json" \\
+curl -X POST http://localhost:5000/api/dictionary \
+  -H "Content-Type: application/json" \
   -d '{
     "english_word": "example",
     "arabic_translation": "مثال",
@@ -192,9 +193,10 @@ curl -X POST http://localhost:5000/api/dictionary \\
   }'
 ```
 
-#### استيراد بيانات ضخمة
+Import Bulk Data
+
 ```bash
-# تحضير ملف JSON
+# Prepare JSON file
 echo '[
   {
     "english_word": "test1",
@@ -206,65 +208,69 @@ echo '[
   }
 ]' > my_dictionary.json
 
-# استيراد الملف
-curl -X POST http://localhost:5000/api/import \\
+# Import file
+curl -X POST http://localhost:5000/api/import \
   -F "file=@my_dictionary.json"
 ```
 
-## واجهة برمجة التطبيقات (API)
+API Reference
 
-### نقاط النهاية الرئيسية
+Main Endpoints
 
-| الطريقة | المسار | الوصف |
-|---------|--------|--------|
-| GET | `/api/health` | فحص صحة النظام |
-| POST | `/api/translate` | ترجمة النص |
-| GET | `/api/dictionary/{word}` | الحصول على تفاصيل كلمة |
-| POST | `/api/dictionary` | إضافة كلمة جديدة |
-| GET | `/api/search/prefix/{prefix}` | البحث بالبادئة |
-| POST | `/api/search/fuzzy` | البحث التقريبي |
-| GET | `/api/popular` | الكلمات الأكثر شيوعاً |
-| GET | `/api/statistics` | إحصائيات النظام |
-| POST | `/api/import` | استيراد بيانات القاموس |
+Method Path Description
+GET /api/health System health check
+POST /api/translate Translate text
+GET /api/dictionary/{word} Get word details
+POST /api/dictionary Add new word
+GET /api/search/prefix/{prefix} Prefix search
+POST /api/search/fuzzy Fuzzy search
+GET /api/popular Most popular words
+GET /api/statistics System statistics
+POST /api/import Import dictionary data
 
-للحصول على التوثيق الكامل لواجهة برمجة التطبيقات، راجع ملف [api_documentation.md](api_documentation.md).
+For complete API documentation, see api_documentation.md.
 
-## اختبار الأداء
+Performance Testing
 
-### تشغيل اختبارات الأداء
+Run Performance Tests
+
 ```bash
 python performance_test.py
 ```
 
-### النتائج المتوقعة
-- **متوسط زمن الاستجابة**: أقل من 5 مللي ثانية
-- **معدل النجاح**: أكثر من 95%
-- **الطلبات في الثانية**: أكثر من 1000 طلب/ثانية
-- **تحسن التخزين المؤقت**: 15-25%
+Expected Results
 
-### اختبارات الوحدة
+· Average Response Time: Less than 5 milliseconds
+· Success Rate: More than 95%
+· Requests per Second: More than 1000 requests/second
+· Cache Improvement: 15-25%
+
+Unit Tests
+
 ```bash
-# تثبيت pytest
+# Install pytest
 pip install pytest
 
-# تشغيل الاختبارات
+# Run tests
 python -m pytest tests/ -v
 ```
 
-## التكوين والتخصيص
+Configuration and Customization
 
-### متغيرات البيئة
+Environment Variables
+
 ```bash
-# ملف .env
+# .env file
 DATABASE_URL=sqlite:///database/app.db
 CACHE_TTL=3600
 MAX_CACHE_SIZE=5000
 DEBUG=False
 ```
 
-### إعدادات التخزين المؤقت
+Cache Settings
+
 ```python
-# في src/services/cache_service.py
+# In src/services/cache_service.py
 CACHE_CONFIG = {
     'translation_cache': {
         'max_size': 5000,
@@ -281,27 +287,30 @@ CACHE_CONFIG = {
 }
 ```
 
-### إعدادات البحث التقريبي
+Fuzzy Search Settings
+
 ```python
-# في src/services/translation_engine.py
+# In src/services/translation_engine.py
 class TranslationEngine:
     def __init__(self):
-        self.fuzzy_threshold = 0.7  # عتبة التشابه
-        self.max_suggestions = 5    # عدد الاقتراحات
+        self.fuzzy_threshold = 0.7  # Similarity threshold
+        self.max_suggestions = 5    # Number of suggestions
 ```
 
-## النشر في الإنتاج
+Production Deployment
 
-### باستخدام Gunicorn
+Using Gunicorn
+
 ```bash
-# تثبيت Gunicorn
+# Install Gunicorn
 pip install gunicorn
 
-# تشغيل الخادم
+# Run server
 gunicorn -w 4 -b 0.0.0.0:5000 src.main:app
 ```
 
-### باستخدام Docker
+Using Docker
+
 ```dockerfile
 FROM python:3.11-slim
 
@@ -315,7 +324,8 @@ EXPOSE 5000
 CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "src.main:app"]
 ```
 
-### باستخدام Nginx (Reverse Proxy)
+Using Nginx (Reverse Proxy)
+
 ```nginx
 server {
     listen 80;
@@ -329,39 +339,43 @@ server {
 }
 ```
 
-## المراقبة والصيانة
+Monitoring and Maintenance
 
-### مراقبة الأداء
+Performance Monitoring
+
 ```bash
-# الحصول على إحصائيات النظام
+# Get system statistics
 curl http://localhost:5000/api/statistics
 ```
 
-### تنظيف التخزين المؤقت
+Cache Cleaning
+
 ```python
 from src.services.cache_service import cache_service
 cache_service.clear_all_caches()
 ```
 
-### نسخ احتياطي لقاعدة البيانات
+Database Backup
+
 ```bash
-# إنشاء نسخة احتياطية
+# Create backup
 cp src/database/app.db backup/app_$(date +%Y%m%d_%H%M%S).db
 
-# استعادة من نسخة احتياطية
+# Restore from backup
 cp backup/app_20231201_120000.db src/database/app.db
 ```
 
-## استكشاف الأخطاء وإصلاحها
+Troubleshooting
 
-### المشاكل الشائعة
+Common Issues
 
-#### 1. خطأ في الاتصال بقاعدة البيانات
+1. Database Connection Error
+
 ```bash
-# التحقق من وجود ملف قاعدة البيانات
+# Check database file existence
 ls -la src/database/
 
-# إعادة إنشاء قاعدة البيانات
+# Recreate database
 python -c "
 from src.main import app
 from src.models.dictionary import db
@@ -371,17 +385,19 @@ with app.app_context():
 "
 ```
 
-#### 2. بطء في الأداء
+2. Performance Slowdown
+
 ```python
-# تحسين فهارس قاعدة البيانات
+# Optimize database indexes
 from src.models.dictionary import db
 db.engine.execute('REINDEX;')
 db.engine.execute('ANALYZE;')
 ```
 
-#### 3. نفاد الذاكرة
+3. Memory Exhaustion
+
 ```python
-# تقليل حجم التخزين المؤقت
+# Reduce cache size
 CACHE_CONFIG = {
     'translation_cache': {'max_size': 1000},
     'fuzzy_cache': {'max_size': 500},
@@ -389,7 +405,8 @@ CACHE_CONFIG = {
 }
 ```
 
-### تسجيل الأخطاء
+Error Logging
+
 ```python
 import logging
 
@@ -403,73 +420,76 @@ logging.basicConfig(
 )
 ```
 
-## المساهمة في المشروع
+Contributing to the Project
 
-### إرشادات المساهمة
-1. Fork المشروع
-2. إنشاء فرع جديد للميزة (`git checkout -b feature/amazing-feature`)
-3. Commit التغييرات (`git commit -m 'Add amazing feature'`)
-4. Push إلى الفرع (`git push origin feature/amazing-feature`)
-5. فتح Pull Request
+Contribution Guidelines
 
-### معايير الكود
-- اتباع PEP 8 لتنسيق كود Python
-- كتابة اختبارات للميزات الجديدة
-- توثيق الدوال والفئات
-- استخدام Type Hints عند الإمكان
+1. Fork the project
+2. Create new branch for feature (git checkout -b feature/amazing-feature)
+3. Commit changes (git commit -m 'Add amazing feature')
+4. Push to branch (git push origin feature/amazing-feature)
+5. Open Pull Request
 
-### تشغيل الاختبارات قبل المساهمة
+Code Standards
+
+· Follow PEP 8 for Python code formatting
+· Write tests for new features
+· Document functions and classes
+· Use Type Hints when possible
+
+Run Tests Before Contributing
+
 ```bash
-# اختبارات الوحدة
+# Unit tests
 python -m pytest tests/ -v
 
-# اختبارات الأداء
+# Performance tests
 python performance_test.py
 
-# فحص جودة الكود
+# Code quality check
 flake8 src/
 ```
 
-## الترخيص
+License
 
-هذا المشروع مرخص تحت رخصة MIT. راجع ملف [LICENSE](LICENSE) للتفاصيل.
+This project is licensed under the MIT License. See LICENSE file for details.
 
-## الدعم والمساعدة
+Support and Help
 
-### الحصول على المساعدة
-- **الوثائق**: راجع ملف [api_documentation.md](api_documentation.md)
-- **المشاكل**: أنشئ issue جديد في GitHub
-- **المناقشات**: استخدم قسم Discussions في GitHub
+Getting Help
 
-### معلومات الاتصال
-- **المطور**: Manus AI Team
-- **البريد الإلكتروني**: support@manus.ai
-- **الموقع**: https://manus.ai
+· Documentation: See api_documentation.md
+· Issues: Create new issue on GitHub
+· Discussions: Use GitHub Discussions section
 
-## خارطة الطريق
 
-### الإصدار القادم (v2.0)
-- [ ] دعم المزيد من أزواج اللغات
-- [ ] تحسين خوارزميات الترجمة باستخدام AI
-- [ ] واجهة ويب تفاعلية
-- [ ] دعم الترجمة الصوتية
-- [ ] API GraphQL
+· Developer: Abdulaziz Alqudimi 
 
-### المدى الطويل
-- [ ] تكامل مع خدمات الترجمة السحابية
-- [ ] دعم الترجمة في الوقت الفعلي
-- [ ] تطبيق الهاتف المحمول
-- [ ] نظام إدارة المحتوى المتقدم
+Roadmap
 
-## الشكر والتقدير
+Next Release (v2.0)
 
-نشكر جميع المساهمين والمطورين الذين ساعدوا في تطوير هذا المشروع:
+· Support for more language pairs
+· Improved translation algorithms using AI
+· Interactive web interface
+· Voice translation support
+· GraphQL API
 
-- فريق تطوير Flask لإطار العمل الممتاز
-- مجتمع Python لدعمهم المستمر
-- مساهمي البيانات اللغوية والقواميس المفتوحة المصدر
+Long Term
+
+· Integration with cloud translation services
+· Real-time translation support
+· Mobile application
+· Advanced content management system
+
+Acknowledgments
+
+We thank all contributors and developers who helped in developing this project:
+
+· Flask development team for the excellent framework
+· Python community for their continuous support
+· Contributors of linguistic data and open-source dictionaries
 
 ---
 
-**ملاحظة**: هذا المشروع في تطوير مستمر. نرحب بالملاحظات والاقتراحات لتحسين الأداء والوظائف.
-
+Note: This project is under continuous development. We welcome feedback and suggestions for improving performance and functionality.
