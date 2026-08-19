@@ -156,6 +156,7 @@ class TranslationEngine:
         words = self.word_pattern.findall(text.lower())
         translated_words = []
         not_found_words = []
+        fuzzy_matched_words = []
         total_confidence = 0.0
         
         for word in words:
@@ -168,6 +169,7 @@ class TranslationEngine:
                 fuzzy_results = self.dictionary_service.search_fuzzy(word, self.fuzzy_threshold, 1)
                 if fuzzy_results:
                     translated_words.append(fuzzy_results[0].arabic_translation)
+                    fuzzy_matched_words.append(word)
                     total_confidence += 0.7  # ثقة أقل للبحث التقريبي
                 else:
                     translated_words.append(f"[{word}]")  # كلمة غير مترجمة
@@ -187,8 +189,12 @@ class TranslationEngine:
         avg_confidence = total_confidence / len(words) if words else 0.0
         
         # تحديد نوع الترجمة
-        if not not_found_words:
+        # Word-by-word results that needed fuzzy matching are not exact
+        # translations, so they lower the result type accordingly.
+        if not not_found_words and not fuzzy_matched_words:
             translation_type = 'exact'
+        elif not not_found_words and fuzzy_matched_words:
+            translation_type = 'fuzzy'
         elif len(not_found_words) < len(words):
             translation_type = 'partial'
         else:
@@ -259,6 +265,13 @@ class TranslationEngine:
             entry_dict = entry.to_dict()
             if entry_dict not in suggestions:
                 suggestions.append(entry_dict)
+
+        # Fallback: when nothing matches the thresholds above, still offer the
+        # closest dictionary entry so the result is never suggestion-less.
+        if not suggestions:
+            all_words = self.dictionary_service.search_fuzzy(text, 0.0, self.max_suggestions)
+            if all_words:
+                suggestions.append(all_words[0].to_dict())
         
         return suggestions[:self.max_suggestions]
     

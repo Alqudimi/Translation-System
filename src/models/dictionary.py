@@ -1,5 +1,5 @@
 from src.models.user import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class DictionaryEntry(db.Model):
     """
@@ -14,8 +14,8 @@ class DictionaryEntry(db.Model):
     part_of_speech = db.Column(db.String(50), nullable=True)  # اسم، فعل، صفة، إلخ
     examples = db.Column(db.Text, nullable=True)  # أمثلة على الاستخدام (JSON string)
     frequency_score = db.Column(db.Integer, default=0)  # نقاط الشيوع للتخزين المؤقت
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+    updated_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
     
     def __repr__(self):
         return f'<DictionaryEntry {self.english_word}: {self.arabic_translation}>'
@@ -45,7 +45,7 @@ class SearchLog(db.Model):
     search_type = db.Column(db.String(50), nullable=False)  # 'exact', 'fuzzy', 'prefix'
     found = db.Column(db.Boolean, nullable=False)
     response_time_ms = db.Column(db.Float, nullable=True)
-    timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    timestamp = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
     
     def __repr__(self):
         return f'<SearchLog {self.search_term}: {self.found}>'

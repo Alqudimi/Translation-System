@@ -164,15 +164,21 @@ class CacheService:
     
     def invalidate_word(self, word: str) -> None:
         """
-        إلغاء صحة التخزين المؤقت لكلمة معينة
+        إلغاء صحة التخزين المؤقت لكلمة معينة (دقيقة وتقريبية وبواسطة البادئة)
         """
         # إزالة الترجمة الدقيقة
         exact_key = f"exact:{word.lower()}"
         self.translation_cache.delete(exact_key)
-        
+
         # إزالة نتائج البحث التقريبي المتعلقة بالكلمة
         # (هذا مبسط - في التطبيق الحقيقي قد نحتاج لمنطق أكثر تعقيداً)
-        
+        keys_to_remove = [
+            k for k in self.fuzzy_cache.cache
+            if f"fuzzy:{word.lower()}:" in k
+        ]
+        for k in keys_to_remove:
+            self.fuzzy_cache.delete(k)
+
     def get_all_stats(self) -> Dict[str, Any]:
         """
         الحصول على إحصائيات جميع أنواع التخزين المؤقت

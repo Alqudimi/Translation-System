@@ -29,12 +29,20 @@ class TestTranslationEngine(unittest.TestCase):
         self._add_test_data()
         
         self.engine = TranslationEngine()
+        
+        # تنظيف التخزين المؤقت لضمان عزلية كل اختبار (cache_service مشترك)
+        from src.services.cache_service import cache_service
+        cache_service.clear_all()
     
     def tearDown(self):
         """تنظيف البيانات بعد الاختبار"""
         db.session.remove()
         db.drop_all()
         self.app_context.pop()
+        
+        # تنظيف التخزين المؤقت بعد كل اختبار
+        from src.services.cache_service import cache_service
+        cache_service.clear_all()
     
     def _add_test_data(self):
         """إضافة بيانات اختبار إلى قاعدة البيانات"""
@@ -233,12 +241,20 @@ class TestDictionaryService(unittest.TestCase):
         db.create_all()
         
         self.service = DictionaryService()
+        
+        # تنظيف التخزين المؤقت لضمان عزلية كل اختبار (cache_service مشترك)
+        from src.services.cache_service import cache_service
+        cache_service.clear_all()
     
     def tearDown(self):
         """تنظيف البيانات بعد الاختبار"""
         db.session.remove()
         db.drop_all()
         self.app_context.pop()
+        
+        # تنظيف التخزين المؤقت بعد كل اختبار
+        from src.services.cache_service import cache_service
+        cache_service.clear_all()
     
     def test_add_entry_success(self):
         """اختبار إضافة إدخال جديد بنجاح"""
