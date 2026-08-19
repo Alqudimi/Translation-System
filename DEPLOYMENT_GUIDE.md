@@ -299,6 +299,11 @@ services:
       - "5000:5000"
     environment:
       - FLASK_ENV=production
+      # مفتاح الجلسة؛ يجب توليده مرة واحدة بأمان وعدم مشاركته أبداً:
+      # python3 -c 'import secrets; print(secrets.token_hex(32))'
+      - FLASK_SECRET_KEY=<generated-secure-secret-key>
+      # وضع التصحيح يجب ألا يُفعَّل في الإنتاج أبداً (القيمة الافتراضية معطلة)
+      - FLASK_DEBUG=0
       - DATABASE_URL=sqlite:///database/app.db
     volumes:
       - ./data:/app/src/database

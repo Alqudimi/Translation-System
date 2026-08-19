@@ -10,7 +10,18 @@ from src.routes.user import user_bp
 from src.routes.translation import translation_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
-app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
+# Load the secret key from the environment so it is not committed to the repository.
+# Generate one with: python3 -c 'import secrets; print(secrets.token_hex(32))'
+app.config['SECRET_KEY'] = os.environ.get(
+    'FLASK_SECRET_KEY',
+    os.environ.get('SECRET_KEY'),
+)
+if not app.config['SECRET_KEY']:
+    raise RuntimeError(
+        "FLASK_SECRET_KEY environment variable is not set. "
+        "Generate a secure key with: python3 -c 'import secrets; print(secrets.token_hex(32))' "
+        "and export it as FLASK_SECRET_KEY before starting the app."
+    )
 
 app.register_blueprint(user_bp, url_prefix='/api')
 app.register_blueprint(translation_bp, url_prefix='/api')
@@ -40,4 +51,8 @@ def serve(path):
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Enable the interactive debugger only in development.
+    # Production deployments must keep debug mode off (debug=True exposes the
+    # Werkzeug debugger and source code to any attacker).
+    debug = os.environ.get('FLASK_DEBUG', '').lower() in ('1', 'true', 'yes')
+    app.run(host='0.0.0.0', port=5000, debug=debug)
